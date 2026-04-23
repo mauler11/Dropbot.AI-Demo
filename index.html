@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dropbot.AI — AI Agents for Malaysian SMEs. Stop losing RM-thousand leads to slow WhatsApp replies.</title>
+<meta name="description" content="We build AI agents that qualify WhatsApp leads in 30 seconds and hand off hot ones to you — while you sleep, eat, or show a viewing. Built for property agents, aesthetic clinics, and premium service businesses in Malaysia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #F4EFE6;
+    --bone-deep: #EDE5D4;
+    --ink: #0F2A23;
+    --ink-soft: #1C3830;
+    --brass: #A8803F;
+    --brass-deep: #8A6830;
+    --sepia: #6B5E4C;
+    --sepia-soft: #9A8C77;
+    --coral: #C85E3E;
+    --paper-shadow: rgba(15, 42, 35, 0.08);
+    --paper-shadow-deep: rgba(15, 42, 35, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bone);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 400;
+    overflow-x: hidden;
+    /* subtle paper grain */
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(168, 128, 63, 0.04) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(15, 42, 35, 0.03) 0, transparent 50%);
+  }
+
+  ::selection { background: var(--ink); color: var(--bone); }
+
+  .serif { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+  .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: -0.01em; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    body { font-size: 16px; }
+  }
+
+  /* —————————————————— NAV —————————————————— */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(244, 239, 230, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15, 42, 35, 0.08);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .logo-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--brass);
+    border-radius: 50%;
+    display: inline-block;
+    transform: translateY(-2px);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--brass); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--bone) !important;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover {
+    background: var(--brass-deep) !important;
+    color: var(--bone) !important;
+    transform: translateY(-1px);
+  }
+  .nav-links-secondary { display: flex; gap: 28px; }
+  @media (max-width: 768px) {
+    .nav-links-secondary { display: none; }
+    .nav-links { gap: 12px; }
+  }
+
+  /* —————————————————— HERO —————————————————— */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--brass);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(44px, 7.5vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    margin-bottom: 32px;
+    max-width: 16ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--brass);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin-bottom: 44px;
+    font-weight: 400;
+  }
+  .hero-sub .mono-rm {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--brass-deep);
+    font-weight: 500;
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 17px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 4px 16px rgba(15, 42, 35, 0.12);
+  }
+  .btn-primary:hover {
+    background: var(--brass-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 10px 28px rgba(168, 128, 63, 0.28);
+  }
+  .btn-primary svg { width: 16px; height: 16px; }
+
+  .btn-secondary {
+    color: var(--ink);
+    padding: 17px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(15, 42, 35, 0.15);
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: rgba(15, 42, 35, 0.04);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(15, 42, 35, 0.12);
+    padding-top: 32px;
+    max-width: 780px;
+  }
+  .hero-stat {
+    padding-right: 32px;
+  }
+  .hero-stat + .hero-stat { padding-left: 32px; border-left: 1px solid rgba(15, 42, 35, 0.1); }
+  .hero-stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .hero-stat-num .unit {
+    font-size: 0.55em;
+    color: var(--sepia);
+    font-weight: 400;
+    margin-left: 2px;
+  }
+  .hero-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--sepia);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.45;
+  }
+  @media (max-width: 640px) {
+    .hero-stats { grid-template-columns: 1fr; gap: 20px; }
+    .hero-stat { padding: 0 0 20px 0; }
+    .hero-stat + .hero-stat { padding: 20px 0 0 0; border-left: none; border-top: 1px solid rgba(15, 42, 35, 0.1); }
+  }
+
+  /* —————————————————— ROI / MATH SECTION —————————————————— */
+  .math-section {
+    padding: 110px 0 80px;
+    border-top: 1px solid rgba(15, 42, 35, 0.1);
+    margin-top: 40px;
+  }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brass-deep);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::before {
+    content: '§';
+    color: var(--brass);
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 0;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(34px, 4.5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    max-width: 20ch;
+  }
+  .section-title em { font-style: italic; color: var(--brass); font-weight: 400; }
+  .section-intro {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin-bottom: 64px;
+    line-height: 1.55;
+  }
+
+  .roi-table {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(3, 1fr);
+    gap: 0;
+    background: var(--bone-deep);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 42, 35, 0.1);
+    margin-bottom: 32px;
+  }
+  .roi-row { display: contents; }
+  .roi-cell {
+    padding: 22px 24px;
+    border-bottom: 1px solid rgba(15, 42, 35, 0.08);
+    background: var(--bone);
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+  }
+  .roi-cell.head {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    border-bottom: none;
+    padding: 24px;
+  }
+  .roi-cell.label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    background: var(--bone-deep);
+  }
+  .roi-cell.value {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .roi-cell.value-muted {
+    font-size: 16px;
+    color: var(--ink-soft);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+  }
+  .roi-cell.lost {
+    color: var(--coral);
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    background: rgba(200, 94, 62, 0.06);
+  }
+  .roi-cell.head-final {
+    background: var(--brass-deep);
+    color: var(--bone);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .roi-row:last-child .roi-cell { border-bottom: none; }
+  @media (max-width: 880px) {
+    .roi-table { grid-template-columns: 1fr; }
+    .roi-cell { padding: 14px 18px; }
+    .roi-cell.head { font-size: 17px; padding: 18px; }
+    .roi-cell.label { font-size: 11px; padding-bottom: 4px; border-bottom: none; }
+    .roi-cell.value, .roi-cell.value-muted, .roi-cell.lost { padding-top: 0; font-size: 19px; }
+  }
+
+  .roi-punchline {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 36px 40px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .roi-punchline-text {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    max-width: 52ch;
+  }
+  .roi-punchline-text em { color: var(--brass); font-style: italic; }
+  .roi-punchline .btn-primary {
+    background: var(--brass);
+    color: var(--ink);
+    box-shadow: none;
+  }
+  .roi-punchline .btn-primary:hover { background: var(--bone); color: var(--ink); }
+  @media (max-width: 640px) {
+    .roi-punchline { padding: 28px; }
+    .roi-punchline-text { font-size: 20px; }
+  }
+
+  /* —————————————————— DEMO —————————————————— */
+  .demo-section {
+    padding: 110px 0;
+    background: var(--bone-deep);
+    margin-top: 0;
+    border-top: 1px solid rgba(15, 42, 35, 0.1);
+    border-bottom: 1px solid rgba(15, 42, 35, 0.1);
+    position: relative;
+  }
+  .demo-header {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 880px) { .demo-header { grid-template-columns: 1fr; gap: 16px; } }
+  .demo-header-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sepia);
+    line-height: 1.6;
+    padding-bottom: 8px;
+    border-left: 2px solid var(--brass);
+    padding-left: 16px;
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 1000px) { .demo-grid { grid-template-columns: 1fr; } }
+
+  /* phone mockup */
+  .phone {
+    background: #0A1C17;
+    border-radius: 32px;
+    padding: 12px;
+    box-shadow: 0 40px 80px -30px rgba(15, 42, 35, 0.5), 0 12px 32px rgba(15, 42, 35, 0.12);
+    position: relative;
+    overflow: hidden;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 26px;
+    background: #0A1C17;
+    border-radius: 999px;
+    z-index: 5;
+  }
+  .phone-screen {
+    background: #E4DDD0;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+  }
+  .whatsapp-header {
+    background: #075E54;
+    color: white;
+    padding: 54px 16px 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .wa-back { font-size: 18px; opacity: 0.7; }
+  .wa-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A8803F, #8A6830);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--bone);
+  }
+  .wa-contact-info { flex: 1; }
+  .wa-contact-name { font-size: 14.5px; font-weight: 600; margin-bottom: 1px; }
+  .wa-status { font-size: 11px; opacity: 0.75; font-weight: 300; display: flex; align-items: center; gap: 5px; }
+  .wa-status-dot { width: 6px; height: 6px; background: #3BD672; border-radius: 50%; }
+  .wa-icons { display: flex; gap: 16px; font-size: 16px; opacity: 0.85; }
+
+  .chat-body {
+    flex: 1;
+    padding: 18px 14px 14px;
+    overflow-y: auto;
+    max-height: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background:
+      linear-gradient(rgba(228, 221, 208, 0.88), rgba(228, 221, 208, 0.88)),
+      repeating-linear-gradient(
+        45deg,
+        transparent 0,
+        transparent 20px,
+        rgba(168, 128, 63, 0.08) 20px,
+        rgba(168, 128, 63, 0.08) 21px
+      );
+  }
+  .chat-body::-webkit-scrollbar { width: 4px; }
+  .chat-body::-webkit-scrollbar-thumb { background: rgba(15, 42, 35, 0.2); border-radius: 4px; }
+
+  .msg {
+    max-width: 82%;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    position: relative;
+    animation: msgIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    word-wrap: break-word;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.bot {
+    align-self: flex-start;
+    background: white;
+    color: #111;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: #DCF8C6;
+    color: #111;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+  }
+  .msg-time {
+    font-size: 10px;
+    color: rgba(0, 0, 0, 0.45);
+    margin-top: 2px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 3px;
+  }
+  .msg.user .msg-time::after {
+    content: '✓✓';
+    color: #4FC3F7;
+    font-size: 11px;
+    margin-left: 3px;
+  }
+
+  .typing {
+    align-self: flex-start;
+    background: white;
+    padding: 11px 16px;
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+    display: flex;
+    gap: 4px;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);
+    animation: msgIn 0.2s;
+  }
+  .typing span {
+    width: 6px;
+    height: 6px;
+    background: #8BA396;
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  .chat-input-area {
+    background: #F0EBE2;
+    padding: 10px 12px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    background: white;
+    color: #075E54;
+    border: 1px solid #CCE4DE;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .chip:hover { background: #E7F2EF; transform: translateY(-1px); }
+  .chip:active { transform: translateY(0); }
+  .chip:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .input-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .input-bar input {
+    flex: 1;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 24px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    color: #111;
+  }
+  .input-bar input:focus { border-color: #075E54; }
+  .input-bar button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #075E54;
+    border: none;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+  }
+  .input-bar button:hover { transform: scale(1.05); }
+  .input-bar button:disabled { background: #888; cursor: not-allowed; }
+
+  .demo-reset {
+    margin-top: 16px;
+    background: transparent;
+    border: 1px solid rgba(15, 42, 35, 0.2);
+    color: var(--ink-soft);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    text-align: center;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    transition: all 0.2s;
+  }
+  .demo-reset:hover { border-color: var(--ink); background: rgba(15, 42, 35, 0.04); }
+
+  /* demo sidebar */
+  .demo-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 100px;
+  }
+  @media (max-width: 1000px) { .demo-sidebar { position: static; } }
+
+  .sidebar-card {
+    background: var(--bone);
+    border: 1px solid rgba(15, 42, 35, 0.12);
+    border-radius: 8px;
+    padding: 22px 24px;
+  }
+  .sidebar-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sidebar-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sepia);
+  }
+  .live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    background: #3BD672;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59, 214, 114, 0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(59, 214, 114, 0); }
+  }
+
+  .lead-field {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(15, 42, 35, 0.12);
+    font-size: 14px;
+    align-items: center;
+  }
+  .lead-field:last-child { border-bottom: none; }
+  .lead-field-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--sepia);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .lead-field-val {
+    color: var(--ink);
+    font-weight: 500;
+    text-align: right;
+    max-width: 60%;
+  }
+  .lead-field-val.empty { color: var(--sepia-soft); font-style: italic; font-weight: 400; }
+  .lead-field-val.filled {
+    animation: fillIn 0.4s ease;
+  }
+  @keyframes fillIn {
+    from { color: var(--brass); transform: translateX(4px); opacity: 0; }
+    to { color: var(--ink); transform: translateX(0); opacity: 1; }
+  }
+
+  .agent-actions { display: flex; flex-direction: column; gap: 10px; }
+  .agent-action {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    opacity: 0.35;
+    transition: opacity 0.4s;
+  }
+  .agent-action.active { opacity: 1; }
+  .agent-action-icon {
+    width: 22px;
+    height: 22px;
+    background: var(--bone-deep);
+    border: 1px solid rgba(15, 42, 35, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--sepia);
+  }
+  .agent-action.active .agent-action-icon {
+    background: var(--brass);
+    color: var(--bone);
+    border-color: var(--brass);
+  }
+  .agent-action.done .agent-action-icon {
+    background: var(--ink);
+    color: var(--bone);
+    border-color: var(--ink);
+  }
+  .agent-action.done { opacity: 0.7; }
+  .agent-action.done .agent-action-icon::before { content: '✓'; font-weight: bold; font-size: 12px; }
+  .agent-action.done .agent-action-label { text-decoration: line-through; text-decoration-color: rgba(15, 42, 35, 0.25); }
+
+  .handoff-card {
+    background: var(--ink);
+    color: var(--bone);
+    border-radius: 8px;
+    padding: 22px 24px;
+    opacity: 0.5;
+    transition: opacity 0.4s;
+  }
+  .handoff-card.active { opacity: 1; }
+  .handoff-card-head { margin-bottom: 14px; }
+  .handoff-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--brass);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .handoff-card-main {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .handoff-card-meta {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(244, 239, 230, 0.15);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: rgba(244, 239, 230, 0.7);
+    line-height: 1.6;
+  }
+
+  /* —————————————————— HOW IT WORKS —————————————————— */
+  .how {
+    padding: 110px 0;
+  }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 60px;
+  }
+  @media (max-width: 880px) { .how-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .how-step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--brass);
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .how-step-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(15, 42, 35, 0.15);
+  }
+  .how-step h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .how-step p {
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  /* —————————————————— CAPABILITIES —————————————————— */
+  .caps {
+    padding: 80px 0 110px;
+    background: var(--bone-deep);
+    border-top: 1px solid rgba(15, 42, 35, 0.1);
+    border-bottom: 1px solid rgba(15, 42, 35, 0.1);
+  }
+  .caps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(15, 42, 35, 0.08);
+    border: 1px solid rgba(15, 42, 35, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 52px;
+  }
+  @media (max-width: 880px) { .caps-grid { grid-template-columns: 1fr; } }
+  .cap {
+    background: var(--bone);
+    padding: 32px 28px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+  }
+  .cap-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--sepia);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .cap h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .cap p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* —————————————————— PRICING —————————————————— */
+  .pricing {
+    padding: 110px 0;
+  }
+  .pricing-header {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+    align-items: end;
+    margin-bottom: 60px;
+  }
+  @media (max-width: 880px) { .pricing-header { grid-template-columns: 1fr; gap: 24px; } }
+  .pricing-scarcity {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    padding: 14px 18px;
+    border: 1px solid rgba(15, 42, 35, 0.15);
+    border-radius: 6px;
+    background: var(--bone);
+  }
+  .pricing-scarcity strong { color: var(--brass-deep); }
+
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 880px) { .tiers { grid-template-columns: 1fr; } }
+
+  .tier {
+    background: var(--bone);
+    border: 1px solid rgba(15, 42, 35, 0.12);
+    border-radius: 10px;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .tier:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(15, 42, 35, 0.15); }
+  .tier.featured {
+    background: var(--ink);
+    color: var(--bone);
+    border-color: var(--ink);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 60px -30px rgba(15, 42, 35, 0.45);
+  }
+  .tier.featured:hover { transform: translateY(-12px) scale(1.02); }
+  .tier-badge {
+    position: absolute;
+    top: -12px;
+    left: 32px;
+    background: var(--brass);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .tier-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 12px;
+  }
+  .tier.featured .tier-name { color: var(--brass); }
+  .tier-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
+  }
+  .tier-price {
+    font-family: 'Fraunces', serif;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .tier-price-unit {
+    font-size: 18px;
+    color: var(--sepia);
+    font-weight: 400;
+  }
+  .tier.featured .tier-price-unit { color: var(--sepia-soft); }
+  .tier-price-after {
+    font-size: 24px;
+    color: var(--brass);
+  }
+  .tier-price-slash {
+    font-size: 22px;
+    color: var(--sepia-soft);
+    text-decoration: line-through;
+    font-weight: 400;
+    margin-right: 6px;
+  }
+  .tier-note {
+    font-size: 13px;
+    color: var(--sepia);
+    margin-bottom: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.01em;
+  }
+  .tier.featured .tier-note { color: var(--sepia-soft); }
+
+  .tier-features {
+    list-style: none;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .tier-features li {
+    font-size: 14.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+  .tier-features li::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background: var(--brass);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8l3 3 7-7' fill='none' stroke='%23000' stroke-width='2.5'/></svg>") no-repeat center;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8l3 3 7-7' fill='none' stroke='%23000' stroke-width='2.5'/></svg>") no-repeat center;
+    background: var(--brass-deep);
+  }
+  .tier.featured .tier-features li::before { background: var(--brass); }
+
+  .tier-cta {
+    display: block;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14.5px;
+    transition: all 0.2s;
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .tier-cta:hover { background: var(--brass-deep); transform: translateY(-1px); }
+  .tier.featured .tier-cta { background: var(--brass); color: var(--ink); }
+  .tier.featured .tier-cta:hover { background: var(--bone); color: var(--ink); }
+
+  .pricing-footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    color: var(--sepia);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+  .pricing-footer strong { color: var(--ink); font-weight: 500; }
+
+  /* —————————————————— TESTIMONIAL —————————————————— */
+  .testimonial {
+    padding: 110px 0;
+    background: var(--bone-deep);
+    border-top: 1px solid rgba(15, 42, 35, 0.1);
+    border-bottom: 1px solid rgba(15, 42, 35, 0.1);
+  }
+  .testimonial-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .testimonial-quote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  .testimonial-quote::before {
+    content: '"';
+    font-size: 80px;
+    line-height: 0;
+    color: var(--brass);
+    font-style: normal;
+    margin-right: 4px;
+    vertical-align: -15px;
+  }
+  .testimonial-attrib {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .testimonial-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brass), var(--brass-deep));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--bone);
+    font-weight: 500;
+  }
+  .testimonial-who {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .testimonial-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sepia);
+    letter-spacing: 0.02em;
+  }
+  .testimonial-honesty {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px dashed rgba(15, 42, 35, 0.2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--sepia);
+    line-height: 1.6;
+  }
+
+  /* —————————————————— FAQ —————————————————— */
+  .faq { padding: 110px 0; }
+  .faq-grid { max-width: 860px; margin: 56px auto 0; }
+  .faq-item {
+    border-bottom: 1px solid rgba(15, 42, 35, 0.12);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 0;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    transition: color 0.2s;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: '+';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    color: var(--brass);
+    font-weight: 400;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item summary:hover { color: var(--brass); }
+  .faq-item-body {
+    padding: 0 0 28px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 66ch;
+  }
+
+  /* —————————————————— FINAL CTA —————————————————— */
+  .final {
+    padding: 120px 0;
+    background: var(--ink);
+    color: var(--bone);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(168, 128, 63, 0.15), transparent 50%);
+    pointer-events: none;
+  }
+  .final-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+  .final-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 24px;
+  }
+  .final h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .final h2 em { color: var(--brass); font-style: italic; }
+  .final p {
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(244, 239, 230, 0.75);
+    margin-bottom: 44px;
+    max-width: 56ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .final-cta-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .final-cta-row .btn-primary {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  .final-cta-row .btn-primary:hover { background: var(--bone); color: var(--ink); }
+  .final-cta-row .btn-secondary {
+    border-color: rgba(244, 239, 230, 0.3);
+    color: var(--bone);
+  }
+  .final-cta-row .btn-secondary:hover { background: rgba(244, 239, 230, 0.1); border-color: var(--bone); }
+
+  /* —————————————————— FOOTER —————————————————— */
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid rgba(15, 42, 35, 0.1);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--sepia);
+    letter-spacing: 0.02em;
+  }
+  .footer-inner a { color: var(--sepia); text-decoration: none; margin-left: 24px; }
+  .footer-inner a:hover { color: var(--ink); }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* counter */
+  .counter { display: inline-block; min-width: 1ch; }
+
+</style>
+</head>
+<body>
+
+<!-- ———————————————————— NAV ———————————————————— -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">Dropbot<span class="logo-dot"></span>AI</a>
+    <div class="nav-links">
+      <div class="nav-links-secondary">
+        <a href="#math">The math</a>
+        <a href="#demo">Live agent</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <a href="https://wa.me/60102490032?text=Hi%20Dropbot%2C%20I%27d%20like%20to%20discuss%20an%20AI%20agent%20for%20my%20business" class="nav-cta">WhatsApp →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ———————————————————— HERO ———————————————————— -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">AI agents for high-ticket Malaysian SMEs</div>
+    <h1>Every unanswered WhatsApp is <em>money lost.</em></h1>
+    <p class="hero-sub">One missed property lead = <span class="mono-rm">RM 7,500</span> in commission. One missed consultation = <span class="mono-rm">RM 1,500</span>. We build AI agents that answer in 30 seconds, qualify properly, and hand off hot leads to you — while you sleep, eat, or show a viewing.</p>
+    <div class="hero-cta-row">
+      <a href="https://wa.me/60102490032?text=Hi%20Dropbot%2C%20I%27d%20like%20to%20discuss%20an%20AI%20agent%20for%20my%20business" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
+        WhatsApp us now
+      </a>
+      <a href="#demo" class="btn-secondary">See the agent ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num serif">30<span class="unit">sec</span></div>
+        <div class="hero-stat-label">From message → qualified response</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num serif">24<span class="unit">/7</span></div>
+        <div class="hero-stat-label">Coverage · no dinners missed, no MCs taken</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num serif">5<span class="unit">-day</span></div>
+        <div class="hero-stat-label">Build, test, deploy, handover</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— ROI / MATH ———————————————————— -->
+<section class="math-section" id="math">
+  <div class="container">
+    <div class="section-label">The math</div>
+    <h2 class="section-title reveal">One missed lead <em>costs more</em> than a year of Dropbot.</h2>
+    <p class="section-intro reveal">The average Malaysian SME replies to WhatsApp and Instagram DMs in 2–6 hours. Your competitor doesn't. They reply in 5 minutes — sometimes because they hired someone, more often because they automated. Here's what that delay is actually costing you, by industry.</p>
+
+    <div class="roi-table reveal">
+      <div class="roi-row">
+        <div class="roi-cell head">&nbsp;</div>
+        <div class="roi-cell head">Property agent</div>
+        <div class="roi-cell head">Aesthetic clinic</div>
+        <div class="roi-cell head">Premium tuition</div>
+      </div>
+      <div class="roi-row">
+        <div class="roi-cell label">Avg. deal value</div>
+        <div class="roi-cell value">RM 7,500</div>
+        <div class="roi-cell value">RM 1,800</div>
+        <div class="roi-cell value">RM 4,800<span style="color: var(--sepia); font-size: 14px; font-weight: 400;">&nbsp;/yr</span></div>
+      </div>
+      <div class="roi-row">
+        <div class="roi-cell label">Inquiries / month</div>
+        <div class="roi-cell value-muted">~40</div>
+        <div class="roi-cell value-muted">~60</div>
+        <div class="roi-cell value-muted">~25</div>
+      </div>
+      <div class="roi-row">
+        <div class="roi-cell label">Industry reply time</div>
+        <div class="roi-cell value-muted">3–6 hrs</div>
+        <div class="roi-cell value-muted">2–4 hrs</div>
+        <div class="roi-cell value-muted">4–8 hrs</div>
+      </div>
+      <div class="roi-row">
+        <div class="roi-cell label">Typical leads lost / mo</div>
+        <div class="roi-cell value-muted">5–8</div>
+        <div class="roi-cell value-muted">8–12</div>
+        <div class="roi-cell value-muted">3–5</div>
+      </div>
+      <div class="roi-row">
+        <div class="roi-cell head-final">Revenue leaking / mo</div>
+        <div class="roi-cell lost">RM 37,500+</div>
+        <div class="roi-cell lost">RM 14,400+</div>
+        <div class="roi-cell lost">RM 14,400+</div>
+      </div>
+    </div>
+
+    <div class="roi-punchline reveal">
+      <div class="roi-punchline-text">Dropbot Pro is <em>RM 1,500, once.</em> Break-even on a property deal: one recovered lead. Ever.</div>
+      <a href="#pricing" class="btn-primary">See pricing →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— LIVE DEMO ———————————————————— -->
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="demo-header">
+      <div>
+        <div class="section-label">Live agent · try it</div>
+        <h2 class="section-title reveal">This isn't a <em>quick-reply tree.</em> It's an agent.</h2>
+      </div>
+      <div class="demo-header-note reveal">A live property-agent flow. Pretend you're a buyer. Watch the side panel — the lead profile, qualification checks, and handoff all happen as you chat. You can tap the chips or type your own replies.</div>
+    </div>
+
+    <div class="demo-grid">
+      <div class="phone reveal">
+        <div class="phone-screen">
+          <div class="whatsapp-header">
+            <span class="wa-back">‹</span>
+            <div class="wa-avatar">A</div>
+            <div class="wa-contact-info">
+              <div class="wa-contact-name">Aisha · Skyline Realty</div>
+              <div class="wa-status"><span class="wa-status-dot"></span>online · typically replies in seconds</div>
+            </div>
+            <div class="wa-icons">📹 📞</div>
+          </div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="chat-input-area">
+            <div class="quick-replies" id="quickReplies"></div>
+            <div class="input-bar">
+              <input type="text" id="chatInput" placeholder="Type a message…" autocomplete="off">
+              <button id="sendBtn" aria-label="Send">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-card-head">
+            <div class="sidebar-card-title">Lead profile · building</div>
+            <div class="live-indicator"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div id="leadProfile">
+            <div class="lead-field"><span class="lead-field-key">Name</span><span class="lead-field-val empty" data-field="name">—</span></div>
+            <div class="lead-field"><span class="lead-field-key">Intent</span><span class="lead-field-val empty" data-field="intent">—</span></div>
+            <div class="lead-field"><span class="lead-field-key">Area</span><span class="lead-field-val empty" data-field="area">—</span></div>
+            <div class="lead-field"><span class="lead-field-key">Budget</span><span class="lead-field-val empty" data-field="budget">—</span></div>
+            <div class="lead-field"><span class="lead-field-key">Timeline</span><span class="lead-field-val empty" data-field="timeline">—</span></div>
+            <div class="lead-field"><span class="lead-field-key">Financing</span><span class="lead-field-val empty" data-field="financing">—</span></div>
+            <div class="lead-field"><span class="lead-field-key">Phone</span><span class="lead-field-val empty" data-field="phone">—</span></div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-head">
+            <div class="sidebar-card-title">Agent logic</div>
+          </div>
+          <div class="agent-actions" id="agentActions">
+            <div class="agent-action" data-step="greet"><span class="agent-action-icon">1</span><span class="agent-action-label">Warm greeting + intent capture</span></div>
+            <div class="agent-action" data-step="qualify"><span class="agent-action-icon">2</span><span class="agent-action-label">Branching qualification (area, budget, timeline)</span></div>
+            <div class="agent-action" data-step="signal"><span class="agent-action-icon">3</span><span class="agent-action-label">Detect urgency + financing signal</span></div>
+            <div class="agent-action" data-step="collect"><span class="agent-action-icon">4</span><span class="agent-action-label">Capture name, number, special requests</span></div>
+            <div class="agent-action" data-step="handoff"><span class="agent-action-icon">5</span><span class="agent-action-label">Hand off to human agent with full context</span></div>
+          </div>
+        </div>
+
+        <div class="handoff-card" id="handoffCard">
+          <div class="handoff-card-head">
+            <div class="handoff-card-title">🟢 Hot lead · delivered</div>
+            <div class="handoff-card-main" id="handoffText">Waiting for qualification to complete…</div>
+          </div>
+          <div class="handoff-card-meta" id="handoffMeta">Agent response time · — · Qualified in · —</div>
+        </div>
+
+        <button class="demo-reset" onclick="resetDemo()">↻ Restart demo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— HOW IT WORKS ———————————————————— -->
+<section class="how">
+  <div class="container">
+    <div class="section-label">Process</div>
+    <h2 class="section-title reveal">From brief to <em>live agent,</em> in five working days.</h2>
+
+    <div class="how-grid">
+      <div class="how-step reveal">
+        <div class="how-step-num">i.</div>
+        <h3>30-minute discovery call</h3>
+        <p>You walk us through your inquiry funnel — what customers ask, where they drop, what information you actually need to close. We shadow one or two real conversations and take it from there.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">ii.</div>
+        <h3>We build your agent</h3>
+        <p>Custom flow. Your tone. Your FAQs. Your qualification logic. Branching conversations that feel like a real person, not a decision tree. English, Bahasa Malaysia, or both.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-num">iii.</div>
+        <h3>Test, deploy, hand over</h3>
+        <p>We test the agent with real-world message variants, hook it into your WhatsApp and IG DM, train it on your edge cases, and hand you the keys. You own the system. No recurring platform fees.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— CAPABILITIES ———————————————————— -->
+<section class="caps">
+  <div class="container">
+    <div class="section-label">What it handles</div>
+    <h2 class="section-title reveal">Not a chatbot. A <em>first employee</em> that doesn't sleep.</h2>
+
+    <div class="caps-grid">
+      <div class="cap reveal">
+        <div class="cap-index">01 / Qualification</div>
+        <h4>Intelligent branching</h4>
+        <p>Asks follow-ups based on what the lead already said. Budget-aware, area-aware, urgency-aware. Never makes a parent answer the same question twice.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-index">02 / Booking</div>
+        <h4>Calendar handoff</h4>
+        <p>Reads your availability, offers 2–3 slots, confirms in writing, and sends reminders 24h and 1h before the viewing, trial, or consultation.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-index">03 / FAQ</div>
+        <h4>Trained on your actual docs</h4>
+        <p>We train the agent on your pricing sheet, service menu, hours, policies — in your tone. Answers like you would, not like a support ticket.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-index">04 / Handoff</div>
+        <h4>Live escalation</h4>
+        <p>When a lead shows buying intent — specific budget, tight timeline, financing approved — the agent stops and pings you with full context. You close. It qualifies.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-index">05 / Channels</div>
+        <h4>WhatsApp + Instagram DM</h4>
+        <p>One agent, both inboxes. Most Malaysian buyers browse on Instagram and close on WhatsApp — your agent follows them across, with context.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-index">06 / Languages</div>
+        <h4>BM, English, rojak</h4>
+        <p>Auto-detects what the customer is using and matches. Handles code-switching mid-sentence — the way Malaysians actually message.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— PRICING ———————————————————— -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-header">
+      <div>
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title reveal">Three tiers. <em>One invoice.</em> No monthly platform fees.</h2>
+      </div>
+      <div class="pricing-scarcity reveal">
+        <strong>5 case-study spots available.</strong><br>
+        First five clients on Pro get 40% off (RM 900 instead of RM 1,500) in exchange for a detailed case study once we've moved the needle. 2 spots already taken.
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <div class="tier-name">Starter</div>
+        <div class="tier-title">Single-flow agent</div>
+        <div class="tier-price">RM 800<span class="tier-price-unit">once</span></div>
+        <div class="tier-note">48-hour delivery · WhatsApp only</div>
+        <ul class="tier-features">
+          <li>One qualification + booking flow</li>
+          <li>Bahasa Malaysia + English</li>
+          <li>Calendar integration</li>
+          <li>Hot-lead push notifications</li>
+          <li>One week of post-launch tweaks</li>
+          <li>You own it, forever</li>
+        </ul>
+        <a href="https://wa.me/60102490032?text=Hi%20Dropbot%2C%20I%27d%20like%20Starter%20%28RM800%29%20for%20my%20business" class="tier-cta">WhatsApp to start →</a>
+      </div>
+
+      <div class="tier featured reveal">
+        <div class="tier-badge">Most chosen</div>
+        <div class="tier-name">Pro</div>
+        <div class="tier-title">Multi-flow agent</div>
+        <div class="tier-price">
+          <span class="tier-price-slash">RM 1,500</span>
+          <span class="tier-price-after">RM 900</span>
+          <span class="tier-price-unit">case-study</span>
+        </div>
+        <div class="tier-note">5-day build · WhatsApp + Instagram DM</div>
+        <ul class="tier-features">
+          <li>Qualification, booking, FAQ, handoff flows</li>
+          <li>Trained on your full service catalogue</li>
+          <li>WhatsApp + Instagram DM, unified</li>
+          <li>Live escalation when lead is hot</li>
+          <li>Rojak language handling (BM + EN + code-switch)</li>
+          <li>Two weeks of tuning + edge-case fixes</li>
+          <li>You own it, forever</li>
+        </ul>
+        <a href="https://wa.me/60102490032?text=Hi%20Dropbot%2C%20I%27d%20like%20Pro%20%28case-study%20RM900%29%20for%20my%20business" class="tier-cta">Claim a case-study spot →</a>
+      </div>
+
+      <div class="tier reveal">
+        <div class="tier-name">Custom</div>
+        <div class="tier-title">Multi-channel + CRM</div>
+        <div class="tier-price">RM 2,500<span class="tier-price-unit">+</span></div>
+        <div class="tier-note">Scoped on a call · 2–3 weeks</div>
+        <ul class="tier-features">
+          <li>Everything in Pro, plus:</li>
+          <li>CRM integration (HubSpot, Zoho, Pipedrive)</li>
+          <li>Multiple branches or agent personas</li>
+          <li>Custom automations + reporting dashboard</li>
+          <li>Priority support + monthly optimisation</li>
+          <li>Enterprise-grade handover docs</li>
+        </ul>
+        <a href="https://calendly.com/williamimohi371/30-min-1-on-1-call" class="tier-cta">Book a scoping call →</a>
+      </div>
+    </div>
+
+    <div class="pricing-footer">
+      <strong>Payment:</strong> DuitNow, bank transfer, or TNG eWallet · <strong>Invoicing:</strong> standard Malaysian tax invoice · <strong>Guarantee:</strong> if the agent isn't live in the quoted window, you don't pay.
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— TESTIMONIAL ———————————————————— -->
+<section class="testimonial">
+  <div class="container">
+    <div class="testimonial-inner">
+      <div class="section-label">Client</div>
+      <p class="testimonial-quote">Dropbot.AI completely transformed how we handle student inquiries. They fulfilled every single request we had and sorted all our problems. Absolutely brilliant team — highly recommended.</p>
+      <div class="testimonial-attrib">
+        <div class="testimonial-avatar">P</div>
+        <div>
+          <div class="testimonial-who">Pryns Test Prep</div>
+          <div class="testimonial-role">SAT · IELTS · GMAT · GRE — Penang + KL</div>
+        </div>
+      </div>
+      <div class="testimonial-honesty">
+        We're early. This is one live client. Four of the five case-study spots exist precisely because we want four more industry-specific stories to show you next quarter — which is why the pricing is what it is. If we had fifty testimonials, we'd be charging double.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— FAQ ———————————————————— -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title reveal">Before you <em>WhatsApp us.</em></h2>
+
+    <div class="faq-grid">
+      <details class="faq-item">
+        <summary>I already have WhatsApp Business. How is this different?</summary>
+        <div class="faq-item-body">WhatsApp Business gives you quick-reply templates and auto-greetings. That's a voicemail, not an employee. Dropbot is a trained AI agent that qualifies leads through a real conversation, books appointments into your calendar, detects buying signals, and hands off hot leads to you with full context. Your WhatsApp Business stays — we plug into it.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How is this different from a generic chatbot builder (ManyChat, etc.)?</summary>
+        <div class="faq-item-body">Those are tools. You assemble the bot yourself, maintain it yourself, and pay them monthly. Dropbot is a service — we build the agent for your specific industry, train it on your actual pricing and FAQs, handle the edge cases, and hand you a finished system. One invoice. No monthly platform fee. You own it.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does it handle Bahasa Malaysia and rojak?</summary>
+        <div class="faq-item-body">Yes. The agent auto-detects what the customer is using — BM, English, Mandarin, or a mix of all three — and matches. It handles rojak code-switching mid-sentence, which is how most Malaysians actually message. We tune this on real inbound messages from your own inbox during the build.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What happens when a customer asks something the agent doesn't know?</summary>
+        <div class="faq-item-body">It acknowledges honestly ("let me get someone to confirm that for you") and pings you with the conversation context. Then we retrain it so it handles that question next time. The agent gets smarter every week it's live without you doing anything.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can you show me more case studies?</summary>
+        <div class="faq-item-body">Not yet, honestly. Pryns Test Prep is our live reference. That's why the Pro tier is priced at RM 900 right now — we want four more detailed case studies across property, clinics, dental, and one more tuition centre. When we have those, Pro goes back to RM 1,500 and stays there.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What's the guarantee if it doesn't work?</summary>
+        <div class="faq-item-body">If the agent isn't live and handling your WhatsApp inbox within the quoted window (48h for Starter, 5 days for Pro), you don't pay. Once live, if your volume of messages doesn't drop your time-in-inbox by at least 60% in the first two weeks, we keep iterating for free until it does.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Who owns the data and the system?</summary>
+        <div class="faq-item-body">You do, fully. The agent sits on infrastructure we set up in your name. We give you the full handover — credentials, documentation, walkthrough video — and you can move it, kill it, or hand it to another developer whenever you want.</div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How quickly can we start?</summary>
+        <div class="faq-item-body">This week. WhatsApp us, we'll do a 30-minute discovery today or tomorrow, and your Pro agent is live within five working days of kickoff. Starter is 48 hours.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ———————————————————— FINAL CTA ———————————————————— -->
+<section class="final">
+  <div class="container final-inner">
+    <div class="final-eyebrow">5 case-study spots · 2 taken · 3 left</div>
+    <h2>Your next lead is DMing you <em>right now.</em></h2>
+    <p>They're waiting on a reply you won't send for three hours. By then, they've messaged your competitor. Fix it in five days. One invoice. No monthly fee.</p>
+    <div class="final-cta-row">
+      <a href="https://wa.me/60102490032?text=Hi%20Dropbot%2C%20I%27d%20like%20to%20claim%20a%20case-study%20spot%20for%20my%20business" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.37-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.53.07-.26-.13-1.06-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.24-.01-.39.11-.5.11-.11.27-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.11-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43-.14 0-.3-.01-.47-.01z"/></svg>
+        WhatsApp us now
+      </a>
+      <a href="https://calendly.com/williamimohi371/30-min-1-on-1-call" class="btn-secondary">Book a 30-min call →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© 2026 Dropbot.AI · Built in Cyberjaya, for Malaysian SMEs</div>
+    <div>
+      <a href="#math">The math</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="mailto:hello@dropbot.ai">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ———————————————————— DEMO SCRIPT ————————————————————
+
+const flow = [
+  {
+    id: 'greet',
+    bot: [
+      "Hi there 👋 Aisha here from Skyline Realty.",
+      "Are you looking to buy, rent, or sell today? Or just browsing — that's fine too."
+    ],
+    chips: ['Buy', 'Rent', 'Sell', 'Just browsing'],
+    stage: 'greet',
+    onUser: (reply) => {
+      updateLead('intent', reply);
+      markStepDone('greet');
+      markStepActive('qualify');
+      if (reply === 'Sell') return 'sellBranch';
+      if (reply === 'Rent') return 'rentBranch';
+      if (reply === 'Just browsing') return 'browseBranch';
+      return 'buyArea';
+    }
+  },
+
+  // ———————— BUY BRANCH ————————
+  {
+    id: 'buyArea',
+    bot: [
+      "Great — what area are you considering? I cover the whole Klang Valley, and I know a few agents in Penang and JB if you're further afield."
+    ],
+    chips: ['KL City', 'PJ / Subang', 'Mont Kiara / Damansara', 'Cyberjaya / Puchong', 'Other area'],
+    onUser: (reply) => {
+      updateLead('area', reply);
+      return 'buyBudget';
+    }
+  },
+  {
+    id: 'buyBudget',
+    bot: [
+      "Noted — {area} is a good call right now, there's been decent supply coming online.",
+      "What's a rough budget range? Totally fine to estimate."
+    ],
+    chips: ['Under RM 500k', 'RM 500k – 800k', 'RM 800k – 1.2M', 'RM 1.2M – 2M', 'RM 2M+'],
+    onUser: (reply) => {
+      updateLead('budget', reply);
+      if (reply === 'Under RM 500k' || reply === 'RM 500k – 800k') return 'buyTypeAffordable';
+      return 'buyTypePremium';
+    }
+  },
+  {
+    id: 'buyTypeAffordable',
+    bot: [
+      "Got it. At that range in {area}, you're mostly looking at condos and some older landed. Any preference?"
+    ],
+    chips: ['Condo', 'Landed', 'Either — show me best value'],
+    onUser: (reply) => {
+      updateLead('budget', getLead('budget') + ' · ' + reply);
+      return 'buyTimeline';
+    }
+  },
+  {
+    id: 'buyTypePremium',
+    bot: [
+      "Understood — that opens up some nice landed options in {area}, plus newer condo launches with bigger layouts. Any preference between landed and condo?"
+    ],
+    chips: ['Condo', 'Landed', 'Either — best location wins'],
+    onUser: (reply) => {
+      updateLead('budget', getLead('budget') + ' · ' + reply);
+      return 'buyTimeline';
+    }
+  },
+  {
+    id: 'buyTimeline',
+    bot: [
+      "When are you hoping to move in? Timeline changes what I'd recommend a lot."
+    ],
+    chips: ['Urgent — this month', '1–3 months', '3–6 months', 'Just exploring'],
+    onUser: (reply) => {
+      updateLead('timeline', reply);
+      markStepDone('qualify');
+      if (reply === 'Urgent — this month' || reply === '1–3 months') {
+        markStepActive('signal');
+        return 'buyFinancingUrgent';
+      }
+      markStepActive('collect');
+      return 'buyContactInfo';
+    }
+  },
+  {
+    id: 'buyFinancingUrgent',
+    bot: [
+      "That's a tight timeline but doable in {area} if financing is sorted.",
+      "Are you pre-approved for a loan, still exploring, or paying cash?"
+    ],
+    chips: ['Pre-approved ✓', 'Still exploring loans', 'Paying cash'],
+    onUser: (reply) => {
+      updateLead('financing', reply);
+      markStepDone('signal');
+      markStepActive('collect');
+      return 'buyContactInfo';
+    }
+  },
+  {
+    id: 'buyContactInfo',
+    bot: [
+      "Perfect. Based on what you've told me, I have 3–5 listings in {area} under {budget} that fit.",
+      "Let me get Shafiq (our specialist for that area) to reach out on WhatsApp within the hour with the shortlist and a quick viewing slot. What's your name?"
+    ],
+    chips: [],
+    type: 'name',
+    onUser: (reply) => {
+      updateLead('name', reply);
+      return 'buyPhone';
+    }
+  },
+  {
+    id: 'buyPhone',
+    bot: [
+      "Thanks {name}. And a number Shafiq can reach you on? (Your WhatsApp works fine.)"
+    ],
+    chips: [],
+    type: 'phone',
+    onUser: (reply) => {
+      updateLead('phone', reply);
+      return 'buyNotes';
+    }
+  },
+  {
+    id: 'buyNotes',
+    bot: [
+      "Got it. Anything specific I should flag for Shafiq? (E.g. pool, near MRT, parking for 2 cars, school catchment…)"
+    ],
+    chips: ['Near MRT / LRT', 'Pool + gym', 'School catchment', 'Skip — just send shortlist'],
+    onUser: (reply) => {
+      updateLead('notes', reply);
+      markStepDone('collect');
+      markStepActive('handoff');
+      return 'buyClose';
+    }
+  },
+  {
+    id: 'buyClose',
+    bot: [
+      "Done, {name}. I've just pinged Shafiq with your full brief — budget, area, timeline, financing, your notes, everything.",
+      "He'll message you on {phone} within the hour. In the meantime, I can send over the PDF of this week's top 5 in {area}. Want it?"
+    ],
+    chips: ['Yes — send the PDF', 'No thanks, I\'ll wait for Shafiq'],
+    onUser: (reply) => {
+      markStepDone('handoff');
+      triggerHandoff();
+      return 'done';
+    }
+  },
+  {
+    id: 'done',
+    bot: [
+      "Perfect. Have a great day {name} — and thanks for reaching out. 🙏"
+    ],
+    chips: [],
+    final: true
+  },
+
+  // ———————— OTHER BRANCHES ————————
+  {
+    id: 'rentBranch',
+    bot: [
+      "Got it — what area, and what's your monthly budget?"
+    ],
+    chips: ['KL — up to RM 2.5k', 'KL — RM 2.5k–4k', 'PJ / Subang — RM 2k–3.5k', 'Other'],
+    onUser: (reply) => {
+      updateLead('area', reply);
+      updateLead('budget', 'rental · ' + reply);
+      markStepDone('qualify');
+      markStepActive('collect');
+      return 'buyContactInfo';
+    }
+  },
+  {
+    id: 'sellBranch',
+    bot: [
+      "Good — are you looking to sell your current home, an investment unit, or both?",
+      "And what area is the property?"
+    ],
+    chips: ['Own home — KL area', 'Investment unit — KL area', 'Property in PJ / Subang', 'Elsewhere'],
+    onUser: (reply) => {
+      updateLead('area', reply);
+      updateLead('intent', 'Sell · ' + reply);
+      markStepDone('qualify');
+      markStepActive('collect');
+      return 'buyContactInfo';
+    }
+  },
+  {
+    id: 'browseBranch',
+    bot: [
+      "No worries — browsing is how most of our closed deals start.",
+      "Want me to drop you on our weekly list? I send 5 hand-picked listings every Friday — no spam, easy to unsubscribe."
+    ],
+    chips: ['Yes — sign me up', 'No — just looking today'],
+    onUser: (reply) => {
+      if (reply === 'Yes — sign me up') {
+        markStepDone('qualify');
+        markStepActive('collect');
+        return 'buyContactInfo';
+      }
+      return 'browseEnd';
+    }
+  },
+  {
+    id: 'browseEnd',
+    bot: [
+      "All good. Whenever you're ready, just drop me a message. No pressure, no sales calls. Have a great one 🙏"
+    ],
+    chips: [],
+    final: true
+  }
+];
+
+// lead state
+const lead = {};
+function updateLead(key, val) {
+  lead[key] = val;
+  const el = document.querySelector(`[data-field="${key}"]`);
+  if (el) {
+    el.textContent = val;
+    el.classList.remove('empty');
+    el.classList.add('filled');
+    setTimeout(() => el.classList.remove('filled'), 400);
+  }
+}
+function getLead(key) { return lead[key] || ''; }
+function resetLead() {
+  Object.keys(lead).forEach(k => delete lead[k]);
+  document.querySelectorAll('[data-field]').forEach(el => {
+    el.textContent = '—';
+    el.classList.add('empty');
+    el.classList.remove('filled');
+  });
+}
+
+// step markers
+function markStepActive(step) {
+  document.querySelectorAll('.agent-action').forEach(el => {
+    if (el.dataset.step === step) el.classList.add('active');
+  });
+}
+function markStepDone(step) {
+  const el = document.querySelector(`.agent-action[data-step="${step}"]`);
+  if (el) {
+    el.classList.add('done');
+    el.classList.remove('active');
+  }
+}
+function resetSteps() {
+  document.querySelectorAll('.agent-action').forEach(el => {
+    el.classList.remove('active', 'done');
+  });
+  markStepActive('greet');
+}
+
+// handoff
+let demoStartTime = Date.now();
+function triggerHandoff() {
+  const handoff = document.getElementById('handoffCard');
+  const text = document.getElementById('handoffText');
+  const meta = document.getElementById('handoffMeta');
+  handoff.classList.add('active');
+  const name = getLead('name') || 'Customer';
+  const area = getLead('area') || '—';
+  const budget = getLead('budget') || '—';
+  text.innerHTML = `${name} — ${area}, ${budget}. Shafiq has been notified and will follow up within the hour.`;
+  const elapsedSec = Math.round((Date.now() - demoStartTime) / 1000);
+  const mins = Math.floor(elapsedSec / 60);
+  const secs = elapsedSec % 60;
+  meta.innerHTML = `First response · <strong style="color: var(--brass);">under 30 seconds</strong><br>Qualified & handed off · <strong style="color: var(--brass);">${mins}m ${secs.toString().padStart(2, '0')}s</strong>`;
+}
+function resetHandoff() {
+  const handoff = document.getElementById('handoffCard');
+  const text = document.getElementById('handoffText');
+  const meta = document.getElementById('handoffMeta');
+  handoff.classList.remove('active');
+  text.textContent = 'Waiting for qualification to complete…';
+  meta.textContent = 'Agent response time · — · Qualified in · —';
+  demoStartTime = Date.now();
+}
+
+// chat rendering
+const chatBody = document.getElementById('chatBody');
+const quickRepliesEl = document.getElementById('quickReplies');
+const chatInput = document.getElementById('chatInput');
+const sendBtn = document.getElementById('sendBtn');
+
+let currentStepId = 'greet';
+let awaitingInput = false;
+
+function getStep(id) { return flow.find(s => s.id === id); }
+
+function substituteTemplate(str) {
+  return str.replace(/\{(\w+)\}/g, (_, key) => lead[key] || '');
+}
+
+function timeNow() {
+  const d = new Date();
+  return d.toLocaleTimeString('en-MY', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '');
+}
+
+function addMessage(text, sender) {
+  const m = document.createElement('div');
+  m.className = 'msg ' + sender;
+  m.innerHTML = `${text}<div class="msg-time">${timeNow()}</div>`;
+  chatBody.appendChild(m);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function addTyping() {
+  const t = document.createElement('div');
+  t.className = 'typing';
+  t.innerHTML = '<span></span><span></span><span></span>';
+  t.id = 'typingIndicator';
+  chatBody.appendChild(t);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function setChips(chips, type) {
+  quickRepliesEl.innerHTML = '';
+  chips.forEach(label => {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = label;
+    b.onclick = () => handleUserReply(label);
+    quickRepliesEl.appendChild(b);
+  });
+  if (type === 'name' || type === 'phone' || chips.length === 0) {
+    chatInput.focus();
+  }
+}
+
+async function runStep(stepId) {
+  const step = getStep(stepId);
+  if (!step) return;
+
+  for (let i = 0; i < step.bot.length; i++) {
+    addTyping();
+    await sleep(900 + Math.random() * 500);
+    removeTyping();
+    addMessage(substituteTemplate(step.bot[i]), 'bot');
+    if (i < step.bot.length - 1) await sleep(400);
+  }
+
+  if (step.final) {
+    quickRepliesEl.innerHTML = '<div style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:var(--sepia);padding:6px 2px;">— agent session complete —</div>';
+    chatInput.disabled = true;
+    sendBtn.disabled = true;
+    return;
+  }
+
+  setChips(step.chips || [], step.type);
+  awaitingInput = true;
+}
+
+function handleUserReply(reply) {
+  if (!awaitingInput) return;
+  awaitingInput = false;
+  addMessage(escapeHtml(reply), 'user');
+  quickRepliesEl.innerHTML = '';
+
+  const step = getStep(currentStepId);
+  const next = step.onUser ? step.onUser(reply) : null;
+  if (next) {
+    currentStepId = next;
+    setTimeout(() => runStep(currentStepId), 500);
+  }
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+sendBtn.onclick = () => {
+  const val = chatInput.value.trim();
+  if (!val) return;
+  chatInput.value = '';
+  handleUserReply(val);
+};
+
+chatInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); sendBtn.click(); }
+});
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function resetDemo() {
+  chatBody.innerHTML = '';
+  quickRepliesEl.innerHTML = '';
+  chatInput.disabled = false;
+  sendBtn.disabled = false;
+  chatInput.value = '';
+  currentStepId = 'greet';
+  awaitingInput = false;
+  resetLead();
+  resetSteps();
+  resetHandoff();
+  setTimeout(() => runStep('greet'), 600);
+}
+
+// start on scroll into view (once)
+let demoStarted = false;
+const demoObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !demoStarted) {
+      demoStarted = true;
+      markStepActive('greet');
+      setTimeout(() => runStep('greet'), 800);
+    }
+  });
+}, { threshold: 0.25 });
+demoObs.observe(document.querySelector('#demo'));
+
+// reveal observer
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('in');
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+</script>
+</body>
+</html>
